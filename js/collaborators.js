@@ -39,11 +39,11 @@
         return card;
       });
       list.replaceChildren(...cards);
-      status.textContent = people.length ? '' : 'No public collaborator profiles yet.';
+      status.textContent = people.length || 'hasStatic' in section.dataset ? '' : 'No public collaborator profiles yet.';
     } catch {
       // Discard old cards if current consent cannot be read.
       list.replaceChildren();
-      status.textContent = 'Collaborator profiles are temporarily unavailable.';
+      status.textContent = 'hasStatic' in section.dataset ? '' : 'Collaborator profiles are temporarily unavailable.';
     } finally {
       loading = false;
     }
