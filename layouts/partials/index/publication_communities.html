@@ -4,7 +4,7 @@
   themes there -- see scripts/sync-communities.py. The chart itself is drawn by js/communities.js;
   without JavaScript the block renders nothing and the list below stands alone.
 */ -}}
-{{- $data := site.Data.communities -}}
+{{- $data := hugo.Data.communities -}}
 {{- $pubs := partialCached "data/publications.html" . "publications" -}}
 {{- if and $data $pubs -}}
 {{- $items := slice -}}

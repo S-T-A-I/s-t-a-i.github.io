@@ -35,9 +35,9 @@
         {{- $venue := .displayVenue -}}
         {{- /* Community tags for the chart filter above. */ -}}
         {{- $key := replaceRE `[^a-z0-9]` "" (lower .title) -}}
-        {{- $tags := index site.Data.communities.tags $key | default slice -}}
+        {{- $tags := index hugo.Data.communities.tags $key | default slice -}}
         {{- $pubThemes := slice -}}
-        {{- range $theme := site.Data.communities.themes -}}
+        {{- range $theme := hugo.Data.communities.themes -}}
           {{- $hit := false -}}
           {{- range $tag := $tags }}{{ if in $theme.tags $tag }}{{ $hit = true }}{{ end }}{{ end -}}
           {{- if $hit }}{{ $pubThemes = $pubThemes | append $theme }}{{ end -}}
@@ -63,7 +63,7 @@
               {{- $page := cond (ne $a.handle nil) (site.GetPage (printf "/member/%v" $a.handle)) nil -}}
               {{- with $page -}}
                 <a href="{{ .RelPermalink }}">{{ $label }}</a>
-              {{- else with index (site.Data.coauthors | default dict) $a.name -}}
+              {{- else with index (hugo.Data.coauthors | default dict) $a.name -}}
                 <a href="{{ . }}" rel="noopener">{{ $label }}</a>
               {{- else -}}
                 {{ $label }}

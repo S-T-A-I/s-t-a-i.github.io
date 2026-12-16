@@ -58,20 +58,20 @@ class PublicationsTest(unittest.TestCase):
             target = root / "layouts/partials" / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / "layouts/partials" / rel, target)
-        (root / "layouts/partials/data/publications.html").write_text('{{ return site.Data.fixture }}')
+        (root / "layouts/partials/data/publications.html").write_text('{{ return hugo.Data.fixture }}')
         (root / "layouts/partials/index/publication_communities.html").write_text('')
         (root / "layouts/index.html").write_text('''
-{{ $papers := partial "data/publication-order.html" (dict "papers" site.Data.fixture "year" "2026") }}
+{{ $papers := partial "data/publication-order.html" (dict "papers" hugo.Data.fixture "year" "2026") }}
 <script id="ordered">{{ $papers | jsonify | safeJS }}</script>
 {{ partial "index/publications.html" . }}
-<script id="record">{{ partial "data/research-record.html" site.Data.fixture | jsonify | safeJS }}</script>
+<script id="record">{{ partial "data/research-record.html" hugo.Data.fixture | jsonify | safeJS }}</script>
 <script id="empty-record">{{ partial "data/research-record.html" slice | jsonify | safeJS }}</script>
 {{ $student := dict "handle" "student" "name" "Student Name" "title" "MSc Student" "isAlumni" true }}
 {{ $author := dict "handle" "student" "name" "Student Name" "isMember" true }}
 {{ $future := dict "slug" "new-db-paper" "year" "2027" "publicationShort" "ICML" "award" "Spotlight" "authors" (slice $author) }}
 {{ $pending := merge $future (dict "slug" "pending-student" "publication" "Submitted to ICML") }}
 {{ $older := merge $future (dict "slug" "older-student" "year" "2026") }}
-{{ $updated := site.Data.fixture | append $future }}
+{{ $updated := hugo.Data.fixture | append $future }}
 <script id="updated-record">{{ partial "data/research-record.html" $updated | jsonify | safeJS }}</script>
 <script id="student-record">{{ partial "data/student-record.html" (dict "papers" (slice $older $pending $future) "members" (slice $student)) | jsonify | safeJS }}</script>
 ''')
