@@ -293,6 +293,10 @@
   "dovisionmodelsknowthatthreeisthree": [
    "VLM",
    "CoGe"
+  ],
+  "letsfailstepbystepbettercontrastivedistillationwithreliableworseteachers": [
+   "ReLM",
+   "ALM"
   ]
  }
 }
