@@ -1,5 +1,9 @@
 {{- $members := partialCached "data/members.html" . "members" -}}
-{{- $current := where (where $members "isAlumni" "!=" true) "status" "!=" "archived" -}}
+{{- $active := where (where $members "isAlumni" "!=" true) "status" "!=" "archived" -}}
+{{- /* Collaborators recorded in the members DB get their own section below,
+       so they never mix with students and interns of the group. */ -}}
+{{- $current := where $active "affiliation" "!=" "Collaborator" -}}
+{{- $collaborators := where $active "affiliation" "Collaborator" -}}
 
 {{- /* Group by role. Matching is on a lowercased title so the known data
        glitches ("MSc student", "Arnas Uselis | PhD Student") land in the
@@ -80,9 +84,14 @@
   </div>
 </section>
 
-<section class="blk" id="collaborators" data-collaborators-api="{{ .Site.Params.members_api_url }}">
+<section class="blk" id="collaborators" data-collaborators-api="{{ .Site.Params.members_api_url }}"{{ if $collaborators }} data-has-static{{ end }}>
   <div class="shell">
     <div class="hd"><h2>Collaborators</h2></div>
+    {{ with $collaborators }}
+    <div class="people">
+      {{ range . }}{{ partial "person.html" (dict "m" .) }}{{ end }}
+    </div>
+    {{ end }}
     <p data-collaborator-status role="status">Loading collaborators...</p>
     <div class="people" data-collaborator-list></div>
     <noscript><p>Enable JavaScript to see collaborators who currently share a public profile.</p></noscript>
