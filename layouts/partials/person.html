@@ -49,7 +49,7 @@
   {{- end }}
   {{- end }}
   {{ if $m.isAlumni }}
-    {{ $outcome := where site.Data.alumni_outcomes "handle" $m.handle }}
+    {{ $outcome := where hugo.Data.alumni_outcomes "handle" $m.handle }}
     <div class="alumni-current">
       {{ range $outcome }}
         <p class="rl">Now: {{ with .role }}{{ . }}, {{ end }}<a href="{{ .profile_url }}">{{ .organisation }}</a></p>

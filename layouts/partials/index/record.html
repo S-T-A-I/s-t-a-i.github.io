@@ -1,6 +1,6 @@
 {{ $pubs := partialCached "data/publications.html" . "publications" }}
 {{ $record := partial "data/research-record.html" $pubs }}
-{{ $featured := site.Data.featured_result }}
+{{ $featured := hugo.Data.featured_result }}
 {{ $feature := index (where $pubs "slug" $featured.slug) 0 }}
 <section class="blk home-record" id="research-record" aria-labelledby="record-title">
   <div class="shell">

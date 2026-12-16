@@ -5,7 +5,7 @@
   {{- $papers = $papers | append (merge . (dict "displayVenue" $venue.label "venueRank" $venue.rank "venueGroup" $venue.group)) -}}
 {{- end -}}
 {{- $groups := slice -}}
-{{- range (index site.Data.publication_order .year | default slice) -}}
+{{- range (index hugo.Data.publication_order .year | default slice) -}}
   {{- $groups = $groups | append (printf "0/%s" .) -}}
 {{- end -}}
 {{- range $rank := seq 0 5 -}}
