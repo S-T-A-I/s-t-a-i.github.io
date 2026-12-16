@@ -9,11 +9,11 @@ class Element {
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
 }
-async function fixture(members) {
+async function fixture(members, dataset = {}) {
   const list = new Element(), status = new Element();
   const events = new Map();
   const state = { members, failed: false };
-  const section = { dataset: { collaboratorsApi: 'https://example.test/members' },
+  const section = { dataset: { collaboratorsApi: 'https://example.test/members', ...dataset },
     querySelector: key => key.includes('list') ? list : status };
   runInNewContext(source, {
     document: { querySelector: () => section, createElement: () => new Element(), hidden: false,
@@ -57,4 +57,11 @@ test('website links permit only http and https without credentials', async () =>
     const f = await fixture([{ isCollaborator: true, status: 'active', name: 'Example Person', websiteUrl }]);
     assert.equal(f.list.children[0].children.filter(n => n.href).length, expectedLinks);
   }
+});
+test('collaborators listed at build time silence the empty and failure notices', async () => {
+  const f = await fixture([], { hasStatic: '' });
+  assert.equal(f.status.textContent, '');
+  f.state.failed = true;
+  await f.refresh();
+  assert.equal(f.status.textContent, '');
 });
