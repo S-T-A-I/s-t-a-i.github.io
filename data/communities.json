@@ -20,7 +20,8 @@
     "SSeg",
     "WSOL",
     "OCL",
-    "DiffM"
+    "DiffM",
+    "MLLM"
    ]
   },
   {
@@ -56,7 +57,9 @@
     "RALM",
     "ReLM",
     "LRM",
-    "KELM"
+    "KELM",
+    "LLMSV",
+    "ALM"
    ]
   },
   {
@@ -87,6 +90,21 @@
   }
  ],
  "tags": {
+  "predictingfuturebehaviorsinreasoningmodelsenablesbettersteering": [
+   "LRM",
+   "LLMSV"
+  ],
+  "whendoesarandomsubsetpreservethefullbenchmarkmodelranking": [
+   "ELM"
+  ],
+  "samesamebutdifferentvlmsdonotrecognizefeaturesequallyanywhereinanimage": [
+   "VLM",
+   "MLLM"
+  ],
+  "bindsplitbenchmarkingseenandunseencompositionalgeneralizationinvlms": [
+   "CoGe",
+   "VLM"
+  ],
   "crosspollinationretrievalfindingtransferableideasacrossfieldsinscientificliterature": [
    "RALM"
   ],
