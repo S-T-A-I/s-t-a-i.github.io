@@ -38,6 +38,7 @@
 
   var total = data.publications.length;
   var sel = [];   /* selected themes; empty means no filter, so everything shows */
+  var share = false;   /* true: each bar shows the themes' shares of that year, summing to 100% */
   var plot = root.querySelector('.comm-plot');
   var tip = root.querySelector('.comm-tip');
   var svg;
@@ -52,8 +53,8 @@
   function draw() {
     var w = Math.max(300, plot.clientWidth);
     var h = w < 560 ? 240 : 320;
-    var padL = 36, padR = 4, padT = 10, padB = 26;
-    var top = niceMax(Math.max.apply(null, years.map(function (y) { return sum(counts[y]); })));
+    var padL = share ? 44 : 36, padR = 4, padT = 10, padB = 26;
+    var top = share ? 100 : niceMax(Math.max.apply(null, years.map(function (y) { return sum(counts[y]); })));
     var step = top / 5;
     var scale = (h - padT - padB) / top;
     var band = (w - padL - padR) / years.length;
@@ -64,7 +65,7 @@
     for (var t = 0; t <= 5; t++) {
       var y = h - padB - t * step * scale;
       svg.appendChild(node('line', { class: 'comm-grid', x1: padL, x2: w - padR, y1: y, y2: y }));
-      svg.appendChild(text(padL - 7, y + 4, trim(t * step), 'comm-ax comm-ax-y'));
+      svg.appendChild(text(padL - 7, y + 4, trim(t * step) + (share ? '%' : ''), 'comm-ax comm-ax-y'));
     }
 
     years.forEach(function (year, i) {
@@ -73,7 +74,7 @@
       /* Reversed, so the last theme - Untagged - sits at the foot of the bar. */
       var stack = themes.filter(function (name) { return counts[year][name]; }).reverse();
       stack.forEach(function (name, j) {
-        var height = counts[year][name] * scale;
+        var height = value(year, name) * scale;
         base -= height;
         svg.appendChild(node('path', {
           class: 'comm-bar', d: segment(x, base, barW, height, j === stack.length - 1),
@@ -212,6 +213,14 @@
       if (row) pick(row.getAttribute('data-comm'));
     });
 
+    var mode = root.querySelector('.comm-mode');
+    mode.addEventListener('click', function () {
+      share = !share;
+      mode.textContent = share ? 'Show paper counts' : 'Show shares (%)';
+      mode.setAttribute('aria-pressed', share ? 'true' : 'false');
+      redraw();
+    });
+
     var timer;
     window.addEventListener('resize', function () {
       clearTimeout(timer);
@@ -230,7 +239,9 @@
   function showTip(e, bar) {
     var name = bar.getAttribute('data-comm');
     var year = bar.getAttribute('data-year');
-    tip.textContent = name + ', ' + counts[year][name].toFixed(1) + ' in ' + year;
+    tip.textContent = share ?
+      name + ', ' + value(year, name).toFixed(1) + '% of ' + year :
+      name + ', ' + counts[year][name].toFixed(1) + ' in ' + year;
     tip.hidden = false;
     var box = plot.getBoundingClientRect();
     var x = e.clientX - box.left;
@@ -254,6 +265,10 @@
 
   function each(selector, fn, scope) {
     Array.prototype.forEach.call((scope || document).querySelectorAll(selector), fn);
+  }
+
+  function value(year, name) {
+    return share ? 100 * counts[year][name] / sum(counts[year]) : counts[year][name];
   }
 
   function sum(row) {

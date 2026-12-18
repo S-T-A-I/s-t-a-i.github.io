@@ -377,6 +377,9 @@ html.dark-mode .pub-pair .fig-dark{display:block;}
 .comm-hd h3{font-family:var(--ui);font-size:19.8px;letter-spacing:.11em;text-transform:uppercase;
   color:var(--mut);font-weight:600;margin:0 0 10px;}
 .comm-hd p{font-family:var(--ui);font-size:16.2px;color:var(--mut);margin:0;max-width:74ch;line-height:1.42;}
+.comm-mode{display:block;margin:14px 0 0 auto;padding:4px 10px;font-family:var(--ui);font-size:14px;color:var(--ink);
+  background:none;border:1px solid var(--rule-2);border-radius:4px;cursor:pointer;}
+.comm-mode:hover{background:var(--paper-2);}
 .comm-plot{position:relative;margin:16px 0 14px;}
 .comm-svg{display:block;width:100%;height:auto;}
 .comm-grid{stroke:var(--rule-2);}
