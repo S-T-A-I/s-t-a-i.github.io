@@ -1,9 +1,17 @@
 {{- $members := partialCached "data/members.html" . "members" -}}
 {{- $active := where (where $members "isAlumni" "!=" true) "status" "!=" "archived" -}}
-{{- /* Collaborators recorded in the members DB get their own section below,
-       so they never mix with students and interns of the group. */ -}}
-{{- $current := where $active "affiliation" "!=" "Collaborator" -}}
-{{- $collaborators := where $active "affiliation" "Collaborator" -}}
+{{- /* Collaborators recorded in the members DB get their own section below.
+       Research interns carry the same affiliation but belong in Interns, so
+       the title decides for them. */ -}}
+{{- $current := slice -}}
+{{- $collaborators := slice -}}
+{{- range $active -}}
+  {{- if and (eq .affiliation "Collaborator") (not (findRE `(?i)\bintern\b` (.title | default ""))) -}}
+    {{- $collaborators = $collaborators | append . -}}
+  {{- else -}}
+    {{- $current = $current | append . -}}
+  {{- end -}}
+{{- end }}
 
 {{- /* Group by role. Matching is on a lowercased title so the known data
        glitches ("MSc student", "Arnas Uselis | PhD Student") land in the
